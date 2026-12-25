@@ -1,0 +1,10 @@
+{
+	"name": "HopitalADLSGEN2",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://healthcarescadls.dfs.core.windows.net/"
+		}
+	}
+}
