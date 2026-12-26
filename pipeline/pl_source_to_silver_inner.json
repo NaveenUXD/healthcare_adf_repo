@@ -202,7 +202,14 @@
 			{
 				"name": "Update Sucess Status",
 				"type": "Script",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "bronze to silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 2,
@@ -220,7 +227,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "UPDATE config.audit_log\nSET status = 'SUCESS' , end_time = SYSUTCDATETIME() \n,record_count = \nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\nand table_id=@{item().table_id};\n",
+								"value": "UPDATE config.audit_log\nSET status='SUCCESS' , end_time = SYSUTCDATETIME() , records_written = @{activity('bronze to silver').output.runOutput}\n    WHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' and table_id=@{pipeline().parameters.table_id};",
 								"type": "Expression"
 							}
 						}
