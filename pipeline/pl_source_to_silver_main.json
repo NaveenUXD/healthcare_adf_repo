@@ -100,7 +100,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "INSERT INTO config.audit_log (adf_run_id,table_id,stage,status,start_time) \nVALUES ('a1',@{item().table_id},'SOURCE_TO_SILVER','In_Progress',SYSUTCDATETIME())\n",
+											"value": "INSERT INTO config.audit_log (adf_run_id,table_id,stage,status,start_time) \nVALUES ('@{pipeline().parameters.adf_run_id}',@{item().table_id},'SOURCE_TO_SILVER','In_Progress',SYSUTCDATETIME())\n\n\n",
 											"type": "Expression"
 										}
 									}
@@ -136,7 +136,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "INSERT INTO config.audit_log (adf_run_id,table_id,stage,status,start_time) \nVALUES ('a1',@{item().table_id},'SOURCE_TO_SILVER','In_Progress',SYSUTCDATETIME())\n",
+											"value": "UPDATE config.audit_log\nSET status = 'FAILED' , end_time = SYSUTCDATETIME() \nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\nand table_id=@{item().table_id};\n",
 											"type": "Expression"
 										}
 									}
@@ -152,6 +152,10 @@
 			"source_system": {
 				"type": "string",
 				"defaultValue": "neon_postgres"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "a2"
 			}
 		},
 		"variables": {
