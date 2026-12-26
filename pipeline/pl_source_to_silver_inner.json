@@ -43,7 +43,7 @@
 				"typeProperties": {
 					"variableName": "start_time",
 					"value": {
-						"value": "@formatDateTime(utcNow(),'yyyy-MM-dd hh:mm:ss')",
+						"value": "@formatDateTime(utcNow(),'yyyy-MM-dd hh:mm:ss')\n\n",
 						"type": "Expression"
 					}
 				}
@@ -147,7 +147,7 @@
 							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						},
-						"landing_time_stamp": {
+						"landing_time": {
 							"value": "@variables('start_time')",
 							"type": "Expression"
 						}
