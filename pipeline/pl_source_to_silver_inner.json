@@ -122,52 +122,11 @@
 				]
 			},
 			{
-				"name": "landing to bronze",
-				"type": "DatabricksNotebook",
-				"dependsOn": [
-					{
-						"activity": "source_to_landing_ingestion",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 2,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"notebookPath": "/healthcare-repo/adb-healthcare-repo/landing_to_bronze",
-					"baseParameters": {
-						"source_system": {
-							"value": "@activity('Read Table Details').output.firstRow.source_system",
-							"type": "Expression"
-						},
-						"table_name": {
-							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
-							"type": "Expression"
-						},
-						"landing_time_stamp": {
-							"value": "@variables('start_time')",
-							"type": "Expression"
-						}
-					}
-				},
-				"linkedServiceName": {
-					"referenceName": "ls_AzureDatabricks",
-					"type": "LinkedServiceReference"
-				}
-			},
-			{
 				"name": "bronze to silver",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "landing to bronze",
+						"activity": "landing to bronze1",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -233,6 +192,47 @@
 						}
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "landing to bronze1",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "source_to_landing_ingestion",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/healthcare-repo/adb-healthcare-repo/bronze_to_silver",
+					"baseParameters": {
+						"table_name": {
+							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						},
+						"landing_time_stamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
+						"source_system": {
+							"value": "@activity('Read Table Details').output.firstRow.source_system",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "ls_AzureDatabricks",
+					"type": "LinkedServiceReference"
 				}
 			}
 		],
