@@ -126,7 +126,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "landing to bronze1",
+						"activity": "landing to bronze",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -195,7 +195,7 @@
 				}
 			},
 			{
-				"name": "landing to bronze1",
+				"name": "landing to bronze",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
@@ -214,7 +214,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/healthcare-repo/adb-healthcare-repo/bronze_to_silver",
+					"notebookPath": "/healthcare-repo/adb-healthcare-repo/landing_to_bronze",
 					"baseParameters": {
 						"table_name": {
 							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
